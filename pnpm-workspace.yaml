@@ -1,0 +1,15 @@
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+
+# @swup/plugin 3 accidentally ships its own plugin-authoring CLI toolchain as
+# runtime dependencies. Fuwari uses the published dist/ files, never that CLI.
+overrides:
+  '@swup/plugin@3.0.1>microbundle': '-'
+  '@swup/plugin@3.0.1>shelljs': '-'
+  '@swup/plugin@3.0.1>shelljs-live': '-'
+  'postcss-selector-parser@6.0.10': '^6.1.5'
+  # Patched parser versions; covered by the build/Markdown regression checks.
+  'stylus>glob': '14.0.6'
+  'css-what@<8.1.0': '8.1.0'
+  'katex@<0.18.2': '0.19.1'

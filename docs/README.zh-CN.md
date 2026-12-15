@@ -19,7 +19,7 @@
 
 ## 👀 要求
 
-- Node.js <= 22
+- Node.js >= 22.23.4（推荐 Node.js 24；可执行 `nvm use`）
 - pnpm <= 9
 
 ## 🚀 使用方法 1
@@ -50,7 +50,7 @@ deno run -A npm:create-fuwari@latest
 ## 🚀 使用方法 2
 
 1. 使用此模板[生成新仓库](https://github.com/saicaca/fuwari/generate)或 Fork 此仓库
-2. 进行本地开发，Clone 新的仓库，执行 `pnpm install` 和 `pnpm add sharp` 以安装依赖  
+2. 进行本地开发，Clone 新的仓库，执行 `pnpm install --frozen-lockfile` 以安装依赖（项目固定使用 pnpm 10.34.9）
    - 若未安装 [pnpm](https://pnpm.io)，执行 `npm install -g pnpm`
 3. 通过配置文件 `src/config.ts` 自定义博客
 4. 执行 `pnpm new-post <filename>` 创建新文章，并在 `src/content/posts/` 目录中编辑
@@ -77,10 +77,16 @@ lang: jp      # 仅当文章语言与 `config.ts` 中的网站语言不同时需
 
 | Command                           | Action                            |
 |:----------------------------------|:----------------------------------|
-| `pnpm install` 并 `pnpm add sharp` | 安装依赖                              |
+| `pnpm install --frozen-lockfile` | 按锁文件安装依赖                         |
 | `pnpm dev`                        | 在 `localhost:4321` 启动本地开发服务器      |
 | `pnpm build`                      | 构建网站至 `./dist/`                   |
 | `pnpm preview`                    | 本地预览已构建的网站                        |
 | `pnpm new-post <filename>`        | 创建新文章                             |
 | `pnpm astro ...`                  | 执行 `astro add`, `astro check` 等指令 |
 | `pnpm astro --help`               | 显示 Astro CLI 帮助                   |
+
+### 本地检查与部署
+
+修改后运行 `pnpm test`、`pnpm check`、`pnpm test:build`、`pnpm build`。`test:build` 会临时生成恶意元数据测试文章，检查生成的 HTML，然后清理测试文章和 `dist/`；最后的 `build` 会重新生成可发布站点及搜索索引。构建结果位于 `dist/`，部署到静态托管服务即可；开发服务器默认仅监听 `127.0.0.1`。不要用开发服务器承载正式站点。
+
+文章和图片应来自可信来源。Markdown 仍允许原始 HTML，元数据和 GitHub 卡片的转义修复不等于对任意投稿内容进行安全过滤。
